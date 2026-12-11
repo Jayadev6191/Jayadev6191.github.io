@@ -15,6 +15,8 @@ export const profile = {
     github: 'https://github.com/Jayadev6191',
     youtube: 'https://www.youtube.com/channel/UCrHTBHBS9vZIFHxThU_S2kw',
   },
+  // Where the "full resume" button points. Swap for '/resume.pdf' once a PDF is in public/.
+  resume: 'https://www.linkedin.com/in/jayadev-akkiraju-b947576a/',
 };
 
 export const impact = [
@@ -31,14 +33,6 @@ export const experience = [
     period: 'Sep 2024 – Present',
     summary:
       'Lead frontend architecture and end-to-end delivery for Endpoint Management (EPM) in Strata Cloud Manager.',
-    highlights: [
-      'Drove the evolution of EPM from a Prisma Access Agent control plane into a comprehensive endpoint management platform, leading frontend design for PABx, Endpoint AI Apps and Endpoint Insights.',
-      'Designed self-service onboarding and migration workflows for Prisma Access Agent, enabling greenfield and brownfield adoption with fewer operational dependencies.',
-      'Architected and modernized the micro-frontend infrastructure for scalability, maintainability and architectural consistency.',
-      'Built a feature flag provider framework for controlled rollouts, per-environment configuration and independent QA validation.',
-      'Established frontend observability with Datadog RUM and a later migration to Sentry.',
-      'Mentor engineers, run architecture and code reviews, and drive UI guild initiatives.',
-    ],
   },
   {
     role: 'Senior Software Engineer',
@@ -46,16 +40,6 @@ export const experience = [
     period: 'Nov 2019 – Sep 2024',
     summary:
       'Built Splunk Data Manager, automating cloud data ingestion into the Splunk platform for AWS and Azure administrators.',
-    highlights: [
-      'Cut ingestion setup from 4–7 days to about an hour by architecting a centralized application on AWS CloudFormation.',
-      'Improved application performance by 87% through bundle optimization and lazy loading.',
-      'Raised frontend productivity by 60% with a Mirage.js API shim that removed dependencies on backend readiness.',
-      'Led features end to end: requirements, UX jam sessions, implementation, testing and monitoring dashboards.',
-    ],
-    link: {
-      label: 'Meet the Data Manager for Splunk Cloud',
-      href: 'https://www.splunk.com/en_us/blog/platform/meet-the-data-manager-for-splunk-cloud.html',
-    },
   },
   {
     role: 'Senior Software Engineer',
@@ -63,7 +47,6 @@ export const experience = [
     period: 'Apr 2019 – Nov 2019',
     summary:
       'Built a diagnostics web app for vehicle technicians with React and Node.js, including admin and content-management workflows.',
-    highlights: [],
   },
   {
     role: 'Software Engineer',
@@ -71,7 +54,6 @@ export const experience = [
     period: 'Mar 2017 – Apr 2019',
     summary:
       'Led frontend development of the GDPR compliance portal that lets users worldwide manage data-privacy requests.',
-    highlights: [],
   },
   {
     role: 'Software Engineer',
@@ -79,7 +61,6 @@ export const experience = [
     period: 'Aug 2015 – Mar 2017',
     summary:
       'Modernized a legacy YUI client to React and co-created a shared component library with D3.js visualizations used across teams.',
-    highlights: [],
   },
 ];
 

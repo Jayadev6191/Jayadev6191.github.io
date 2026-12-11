@@ -6,7 +6,7 @@ import {
 
 const nav = [
   ['impact', 'Impact'],
-  ['work', 'Work'],
+  ['work', 'Projects'],
   ['experience', 'Experience'],
   ['approach', 'Approach'],
   ['contact', 'Contact'],
@@ -63,7 +63,7 @@ function Hero() {
         <h1 className="hero__title">{profile.headline}</h1>
         <p className="hero__summary">{profile.summary}</p>
         <div className="hero__actions">
-          <a className="btn btn--primary" href="#work">See my work</a>
+          <a className="btn btn--primary" href="#work">See projects</a>
           <a className="btn" href={`mailto:${profile.email}`}>Get in touch</a>
           <div className="socials">
             <a href={profile.links.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Icon name="linkedin" /></a>
@@ -93,7 +93,7 @@ function Impact() {
 
 function Work() {
   return (
-    <Section id="work" eyebrow="What I build" title="Platforms, foundations and the craft behind them">
+    <Section id="work" eyebrow="Projects" title="Platforms, foundations and the craft behind them">
       <div className="cases">
         {work.map((w, i) => (
           <article className="case" key={w.title}>
@@ -113,27 +113,21 @@ function Work() {
 function Experience() {
   return (
     <Section id="experience" eyebrow="Experience" title="11+ years across security, observability and consumer scale">
-      <ol className="timeline">
+      <ol className="roles">
         {experience.map((e) => (
-          <li className="job" key={e.company + e.period}>
-            <div className="job__when">{e.period}</div>
-            <div className="job__what">
-              <h3>{e.role} <span className="job__at">· {e.company}</span></h3>
-              <p className="job__summary">{e.summary}</p>
-              {e.highlights.length > 0 && (
-                <ul className="job__list">
-                  {e.highlights.map((h) => <li key={h}>{h}</li>)}
-                </ul>
-              )}
-              {e.link && (
-                <a className="link" href={e.link.href} target="_blank" rel="noreferrer">
-                  {e.link.label} <Icon name="arrow" size={14} />
-                </a>
-              )}
+          <li className="role" key={e.company + e.period}>
+            <div className="role__head">
+              <h3>{e.company}</h3>
+              <span className="role__when">{e.period}</span>
             </div>
+            <p className="role__title">{e.role}</p>
+            <p className="role__summary">{e.summary}</p>
           </li>
         ))}
       </ol>
+      <a className="btn resume-btn" href={profile.resume} target="_blank" rel="noreferrer">
+        View full resume <Icon name="arrow" size={16} />
+      </a>
     </Section>
   );
 }
