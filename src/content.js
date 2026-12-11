@@ -83,43 +83,38 @@ export const experience = [
   },
 ];
 
+// Portfolio-style focus areas: the kinds of systems Jay builds, written without
+// employer or product specifics so they read as a body of work, not a resume.
 export const work = [
   {
-    title: 'Endpoint Management platform',
-    org: 'Palo Alto Networks',
-    tag: 'Platform architecture',
-    problem:
-      'EPM started as a control plane for a single agent, but customers needed one place to manage, observe and secure their endpoints.',
-    approach:
-      'Led the frontend architecture that grew it into a full platform, adding PABx, Endpoint AI Apps and Endpoint Insights on a modernized micro-frontend foundation.',
-    outcome:
-      'A scalable, consistent platform with self-service onboarding for new and migrating customers.',
-    stack: ['React', 'TypeScript', 'Micro frontends', 'Vite'],
+    title: 'Micro-frontend platforms',
+    body: 'Composable frontend architectures that let many teams build, test and deploy independently while the product still feels like one coherent experience.',
+    stack: ['Module federation', 'React', 'TypeScript'],
   },
   {
-    title: 'Release confidence at scale',
-    org: 'Palo Alto Networks',
-    tag: 'Quality & observability',
-    problem:
-      'A fast-growing security UI needed to ship often without regressions reaching enterprise customers.',
-    approach:
-      'Drove a UI resiliency and testing program, a feature flag provider framework, and production observability with Datadog RUM and Sentry.',
-    outcome:
-      '~98% statement and line coverage, 96%+ branch coverage, controlled rollouts, and 30%+ faster builds.',
-    stack: ['Vitest', 'React Testing Library', 'Storybook', 'Sentry'],
+    title: 'Self-service onboarding',
+    body: 'Guided workflows that turn complex enterprise setup, migration and configuration into something customers can finish on their own in minutes.',
+    stack: ['Workflow design', 'Infrastructure as code', 'UX'],
   },
   {
-    title: 'Splunk Data Manager',
-    org: 'Splunk',
-    tag: 'Product engineering',
-    problem:
-      'Getting AWS and Azure data into Splunk meant days of manual pipeline configuration for every customer.',
-    approach:
-      'Architected a centralized application using CloudFormation infrastructure as code, with AWS Lambda and Azure Functions doing the ingestion work.',
-    outcome:
-      'Setup time fell from 4–7 days to about an hour, and app performance improved by 87%.',
-    stack: ['React', 'Redux', 'Python', 'AWS Lambda', 'Azure Functions'],
-    link: 'https://www.splunk.com/en_us/blog/platform/meet-the-data-manager-for-splunk-cloud.html',
+    title: 'Release confidence',
+    body: 'Testing strategy, feature flag frameworks and progressive rollouts that let teams ship often without surprising the people who depend on them.',
+    stack: ['Vitest', 'Playwright', 'Feature flags'],
+  },
+  {
+    title: 'Frontend observability',
+    body: 'Real-user monitoring, error tracking and dashboards that make production behaviour visible and turn incidents into quick, evidence-based fixes.',
+    stack: ['RUM', 'Sentry', 'Datadog'],
+  },
+  {
+    title: 'Performance at scale',
+    body: 'Bundle strategy, lazy loading and rendering work that keeps data-heavy applications fast as features and users grow.',
+    stack: ['Vite', 'Webpack', 'Code splitting'],
+  },
+  {
+    title: 'Developer experience',
+    body: 'Modern build tooling, shared component libraries, Storybook and API mocking that remove friction and let engineers move without waiting on each other.',
+    stack: ['Storybook', 'Design systems', 'API mocking'],
   },
 ];
 

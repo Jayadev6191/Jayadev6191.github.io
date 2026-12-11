@@ -6,7 +6,7 @@ import {
 
 const nav = [
   ['impact', 'Impact'],
-  ['work', 'Selected work'],
+  ['work', 'Work'],
   ['experience', 'Experience'],
   ['approach', 'Approach'],
   ['contact', 'Contact'],
@@ -63,7 +63,7 @@ function Hero() {
         <h1 className="hero__title">{profile.headline}</h1>
         <p className="hero__summary">{profile.summary}</p>
         <div className="hero__actions">
-          <a className="btn btn--primary" href="#work">See selected work</a>
+          <a className="btn btn--primary" href="#work">See my work</a>
           <a className="btn" href={`mailto:${profile.email}`}>Get in touch</a>
           <div className="socials">
             <a href={profile.links.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Icon name="linkedin" /></a>
@@ -93,24 +93,13 @@ function Impact() {
 
 function Work() {
   return (
-    <Section id="work" eyebrow="Selected work" title="Systems I've led">
+    <Section id="work" eyebrow="What I build" title="Platforms, foundations and the craft behind them">
       <div className="cases">
-        {work.map((w) => (
+        {work.map((w, i) => (
           <article className="case" key={w.title}>
-            <div className="case__meta">
-              <span className="tag">{w.tag}</span>
-              <span className="case__org">{w.org}</span>
-            </div>
-            <h3 className="case__title">
-              {w.link ? (
-                <a href={w.link} target="_blank" rel="noreferrer">{w.title} <Icon name="arrow" size={16} /></a>
-              ) : w.title}
-            </h3>
-            <dl className="case__body">
-              <div><dt>Challenge</dt><dd>{w.problem}</dd></div>
-              <div><dt>Approach</dt><dd>{w.approach}</dd></div>
-              <div><dt>Outcome</dt><dd className="case__outcome">{w.outcome}</dd></div>
-            </dl>
+            <span className="principle__num">{String(i + 1).padStart(2, '0')}</span>
+            <h3 className="case__title">{w.title}</h3>
+            <p className="case__text">{w.body}</p>
             <ul className="chips">
               {w.stack.map((s) => <li key={s}>{s}</li>)}
             </ul>
