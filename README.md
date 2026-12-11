@@ -1,1 +1,20 @@
 # Jayadev6191.github.io
+
+Portfolio site built with React 19 and Vite.
+
+## Develop
+
+```sh
+npm ci
+npm run dev      # local dev server with hot reload
+npm run build    # production build into dist/
+npm run preview  # serve the production build locally
+```
+
+## Deploy
+
+Pushing to `master` runs `.github/workflows/deploy.yml`, which builds the site and
+publishes `dist/` to GitHub Pages. In the repo's **Settings → Pages**, the source
+must be set to **GitHub Actions**.
+
+Static files (images, Font Awesome) live in `public/` and are copied as-is.
