@@ -17,4 +17,4 @@ Pushing to `master` runs `.github/workflows/deploy.yml`, which builds the site a
 publishes `dist/` to GitHub Pages. In the repo's **Settings → Pages**, the source
 must be set to **GitHub Actions**.
 
-Static files (images, Font Awesome) live in `public/` and are copied as-is.
+All site copy lives in `src/content.js`. Static files live in `public/` and are copied as-is.
