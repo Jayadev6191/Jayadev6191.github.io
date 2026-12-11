@@ -145,10 +145,25 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-
     font-size: 21px;
   }
   &__text { flex: 1; font-size: 15px; color: var(--muted); }
+  &__meta { display: flex; justify-content: space-between; align-items: center; }
+  &__links {
+    display: flex; flex-wrap: wrap; gap: 16px; padding-top: 16px; border-top: 1px solid var(--line);
+    a { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: var(--accent); }
+    a:hover { color: var(--text); }
+  }
 }
 .chips {
   display: flex; flex-wrap: wrap; gap: 8px;
   li { font-size: 13px; color: #c9cfdc; border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; background: var(--bg-2); }
+}
+
+.status {
+  font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .1em;
+  color: var(--accent-2); background: rgba(94, 234, 212, .1); padding: 3px 10px; border-radius: 999px;
+}
+.project-group {
+  & + & { margin-top: 56px; }
+  &__head { margin-bottom: 20px; h3 { font-size: 20px; } p { margin-top: 4px; color: var(--muted); font-size: 15px; } }
 }
 
 /* Experience */

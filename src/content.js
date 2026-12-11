@@ -64,35 +64,58 @@ export const experience = [
   },
 ];
 
-// Portfolio-style focus areas: the kinds of systems Jay builds, written without
-// employer or product specifics so they read as a body of work, not a resume.
-export const work = [
+// Projects section. Groups render in this order and empty groups are hidden,
+// so the AI group appears as soon as the first AI project is added.
+export const projectGroups = [
+  { id: 'ai', title: 'AI projects', blurb: 'Experiments and products built with LLMs and agents.' },
+  { id: 'platform', title: 'Platform engineering', blurb: 'The kinds of systems I design and lead.' },
+];
+
+// To add a project, append an entry like this. Only group, title and body are required.
+// {
+//   group: 'ai',
+//   title: 'Project name',
+//   body: 'One or two sentences on what it does and why it is interesting.',
+//   status: 'Live',                 // e.g. 'Live', 'In progress', 'Prototype'
+//   stack: ['TypeScript', 'Claude API', 'RAG'],
+//   links: { demo: 'https://...', repo: 'https://github.com/...', writeup: 'https://...' },
+// },
+export const projects = [
+  // AI projects: none yet.
+
+  // Platform engineering
   {
+    group: 'platform',
     title: 'Micro-frontend platforms',
     body: 'Composable frontend architectures that let many teams build, test and deploy independently while the product still feels like one coherent experience.',
     stack: ['Module federation', 'React', 'TypeScript'],
   },
   {
+    group: 'platform',
     title: 'Self-service onboarding',
     body: 'Guided workflows that turn complex enterprise setup, migration and configuration into something customers can finish on their own in minutes.',
     stack: ['Workflow design', 'Infrastructure as code', 'UX'],
   },
   {
+    group: 'platform',
     title: 'Release confidence',
     body: 'Testing strategy, feature flag frameworks and progressive rollouts that let teams ship often without surprising the people who depend on them.',
     stack: ['Vitest', 'Playwright', 'Feature flags'],
   },
   {
+    group: 'platform',
     title: 'Frontend observability',
     body: 'Real-user monitoring, error tracking and dashboards that make production behaviour visible and turn incidents into quick, evidence-based fixes.',
     stack: ['RUM', 'Sentry', 'Datadog'],
   },
   {
+    group: 'platform',
     title: 'Performance at scale',
     body: 'Bundle strategy, lazy loading and rendering work that keeps data-heavy applications fast as features and users grow.',
     stack: ['Vite', 'Webpack', 'Code splitting'],
   },
   {
+    group: 'platform',
     title: 'Developer experience',
     body: 'Modern build tooling, shared component libraries, Storybook and API mocking that remove friction and let engineers move without waiting on each other.',
     stack: ['Storybook', 'Design systems', 'API mocking'],

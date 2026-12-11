@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import Icon from './Icons';
 import {
-  profile, impact, experience, work, principles, expertise, education, recognition,
+  profile, impact, experience, projects, projectGroups, principles, expertise, education, recognition,
 } from '../content';
 
 const nav = [
   ['impact', 'Impact'],
-  ['work', 'Projects'],
+  ['projects', 'Projects'],
   ['experience', 'Experience'],
   ['approach', 'Approach'],
   ['contact', 'Contact'],
@@ -63,7 +63,7 @@ function Hero() {
         <h1 className="hero__title">{profile.headline}</h1>
         <p className="hero__summary">{profile.summary}</p>
         <div className="hero__actions">
-          <a className="btn btn--primary" href="#work">See projects</a>
+          <a className="btn btn--primary" href="#projects">See projects</a>
           <a className="btn" href={`mailto:${profile.email}`}>Get in touch</a>
           <div className="socials">
             <a href={profile.links.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Icon name="linkedin" /></a>
@@ -91,21 +91,57 @@ function Impact() {
   );
 }
 
-function Work() {
+const linkLabels = { demo: 'Live demo', repo: 'Code', writeup: 'Write-up' };
+
+function ProjectCard({ p, index }) {
+  const links = Object.entries(p.links || {}).filter(([, href]) => href);
   return (
-    <Section id="work" eyebrow="Projects" title="Platforms, foundations and the craft behind them">
-      <div className="cases">
-        {work.map((w, i) => (
-          <article className="case" key={w.title}>
-            <span className="principle__num">{String(i + 1).padStart(2, '0')}</span>
-            <h3 className="case__title">{w.title}</h3>
-            <p className="case__text">{w.body}</p>
-            <ul className="chips">
-              {w.stack.map((s) => <li key={s}>{s}</li>)}
-            </ul>
-          </article>
-        ))}
+    <article className="case">
+      <div className="case__meta">
+        <span className="principle__num">{String(index + 1).padStart(2, '0')}</span>
+        {p.status && <span className="status">{p.status}</span>}
       </div>
+      <h3 className="case__title">{p.title}</h3>
+      <p className="case__text">{p.body}</p>
+      {p.stack?.length > 0 && (
+        <ul className="chips">
+          {p.stack.map((s) => <li key={s}>{s}</li>)}
+        </ul>
+      )}
+      {links.length > 0 && (
+        <div className="case__links">
+          {links.map(([kind, href]) => (
+            <a key={kind} href={href} target="_blank" rel="noreferrer">
+              {kind === 'repo' && <Icon name="github" size={15} />}
+              {linkLabels[kind] || kind} <Icon name="arrow" size={14} />
+            </a>
+          ))}
+        </div>
+      )}
+    </article>
+  );
+}
+
+function Projects() {
+  const groups = projectGroups
+    .map((g) => ({ ...g, items: projects.filter((p) => p.group === g.id) }))
+    .filter((g) => g.items.length > 0);
+  const showGroupHeads = groups.length > 1;
+  return (
+    <Section id="projects" eyebrow="Projects" title="Things I build">
+      {groups.map((g) => (
+        <div className="project-group" key={g.id}>
+          {showGroupHeads && (
+            <div className="project-group__head">
+              <h3>{g.title}</h3>
+              <p>{g.blurb}</p>
+            </div>
+          )}
+          <div className="cases">
+            {g.items.map((p, i) => <ProjectCard p={p} index={i} key={p.title} />)}
+          </div>
+        </div>
+      ))}
     </Section>
   );
 }
@@ -191,12 +227,12 @@ function Contact() {
 export default function App() {
   return (
     <>
-      <a className="skip" href="#work">Skip to content</a>
+      <a className="skip" href="#projects">Skip to content</a>
       <Header />
       <main>
         <Hero />
         <Impact />
-        <Work />
+        <Projects />
         <Experience />
         <Approach />
         <Contact />
