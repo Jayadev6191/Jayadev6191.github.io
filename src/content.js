@@ -6,9 +6,9 @@ export const profile = {
   title: 'Principal Staff Software Engineer',
   company: 'Palo Alto Networks',
   location: 'San Francisco Bay Area',
-  headline: 'I architect frontend platforms that enterprise products and engineering teams build on.',
+  headline: 'I build the platforms and AI-native systems that help engineering teams ship with confidence.',
   summary:
-    'Principal Staff Software Engineer at Palo Alto Networks with 11+ years building large-scale web applications. I lead frontend architecture for Endpoint Management in Strata Cloud Manager, set technical direction across product, backend, UX and QA, and invest in the platforms, tooling and people that let teams ship with confidence.',
+    'Principal Staff Software Engineer at Palo Alto Networks with 11+ years building large-scale enterprise software. I lead architecture for Endpoint Management in Strata Cloud Manager, set technical direction across product, backend, UX and QA, and am now focused on AI-native engineering, building LLM-powered products where models interpret intent and validated, testable code makes the decisions that matter.',
   email: 'jaidev.akkiraju@gmail.com',
   links: {
     linkedin: 'https://www.linkedin.com/in/jayadev-akkiraju-b947576a/',
@@ -19,20 +19,13 @@ export const profile = {
   resume: 'https://www.linkedin.com/in/jayadev-akkiraju-b947576a/',
 };
 
-export const impact = [
-  { value: '~1 hr', label: 'cloud data ingestion setup at Splunk, down from 4–7 days' },
-  { value: '87%', label: 'faster application load after performance overhaul' },
-  { value: '~98%', label: 'statement and line test coverage on EPM UI' },
-  { value: '30%+', label: 'faster builds and reloads from tooling modernization' },
-];
-
 export const experience = [
   {
     role: 'Principal Staff Software Engineer',
     company: 'Palo Alto Networks',
     period: 'Sep 2024 – Present',
     summary:
-      'Lead frontend architecture and end-to-end delivery for Endpoint Management (EPM) in Strata Cloud Manager.',
+      'Lead architecture and end-to-end delivery for Endpoint Management (EPM) in Strata Cloud Manager.',
   },
   {
     role: 'Senior Software Engineer',
@@ -67,7 +60,7 @@ export const experience = [
 // Projects section. Groups render in this order and empty groups are hidden,
 // so the AI group appears as soon as the first AI project is added.
 export const projectGroups = [
-  { id: 'ai', title: 'AI projects', blurb: 'Experiments and products built with LLMs and agents.' },
+  { id: 'ai', title: 'AI projects', blurb: 'Products and experiments built with LLMs and agents.' },
   { id: 'platform', title: 'Platform engineering', blurb: 'The kinds of systems I design and lead.' },
 ];
 
@@ -81,7 +74,13 @@ export const projectGroups = [
 //   links: { demo: 'https://...', repo: 'https://github.com/...', writeup: 'https://...' },
 // },
 export const projects = [
-  // AI projects: none yet.
+  // AI projects
+  {
+    group: 'ai',
+    title: 'Conversational mortgage planner',
+    body: 'Describe a loan in chat or upload statements, and get payoff schedules and what-if comparisons. The LLM interprets; typed validation and deterministic code own the saved facts and the math. Runs on local or hosted models, with an evaluation harness for comparing them.',
+    stack: ['LangGraph', 'Claude API', 'Ollama', 'Structured outputs', 'Evals', 'TypeScript', 'React'],
+  },
 
   // Platform engineering
   {
@@ -125,11 +124,11 @@ export const projects = [
 export const principles = [
   {
     title: 'Platforms over one-offs',
-    body: 'I invest in the foundations, from micro-frontend architecture to feature flags and component libraries, that let many teams move faster.',
+    body: 'I invest in the foundations, from micro-frontend architecture to feature flags and shared tooling, that let many teams move faster. AI is the next layer of that platform.',
   },
   {
     title: 'Confidence is a feature',
-    body: 'Tests, observability and controlled rollouts are how an enterprise product ships often without surprising its customers.',
+    body: 'Tests, observability and controlled rollouts are how an enterprise product ships often without surprising its customers. They matter even more when part of the system is non-deterministic.',
   },
   {
     title: 'Measure the outcome',
@@ -143,8 +142,12 @@ export const principles = [
 
 export const expertise = [
   {
+    area: 'AI-native engineering',
+    items: ['LLM application architecture', 'LangGraph workflows', 'Structured outputs', 'Evaluation harnesses', 'Guardrails & validation', 'Prompt & context design', 'Local & hosted models', 'Retrieval-augmented generation (RAG)', 'AI-assisted development'],
+  },
+  {
     area: 'Technical leadership',
-    items: ['Frontend architecture', 'Design & code reviews', 'Mentorship', 'UI guild', 'Cross-functional delivery'],
+    items: ['Software architecture', 'Design & code reviews', 'Mentorship', 'UI guild', 'Cross-functional delivery'],
   },
   {
     area: 'Platform & architecture',

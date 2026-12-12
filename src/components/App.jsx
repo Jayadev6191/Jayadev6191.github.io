@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react';
 import Icon from './Icons';
 import {
-  profile, impact, experience, projects, projectGroups, principles, expertise, education, recognition,
+  profile, experience, projects, projectGroups, principles, expertise, education, recognition,
 } from '../content';
 
 const nav = [
-  ['impact', 'Impact'],
   ['projects', 'Projects'],
   ['experience', 'Experience'],
   ['approach', 'Approach'],
@@ -82,21 +81,6 @@ function Hero() {
         />
       </div>
     </section>
-  );
-}
-
-function Impact() {
-  return (
-    <Section id="impact" eyebrow="Impact" title="Outcomes, not just output">
-      <div className="stats">
-        {impact.map((s) => (
-          <div className="stat" key={s.label}>
-            <div className="stat__value">{s.value}</div>
-            <div className="stat__label">{s.label}</div>
-          </div>
-        ))}
-      </div>
-    </Section>
   );
 }
 
@@ -212,6 +196,15 @@ function Approach() {
             <p key={r.title}><strong>{r.title}</strong>, {r.detail} <span className="muted">· {r.year}</span></p>
           ))}
         </div>
+        <div>
+          <h4>Teaching</h4>
+          <p>I enjoy teaching.</p>
+          <p>
+            <a className="btn" href={profile.links.youtube} target="_blank" rel="noreferrer">
+              <Icon name="youtube" /> Watch on YouTube
+            </a>
+          </p>
+        </div>
       </div>
     </Section>
   );
@@ -222,7 +215,7 @@ function Contact() {
     <section id="contact" className="section contact">
       <div className="container contact__inner">
         <p className="eyebrow">Contact</p>
-        <h2>Let's talk about platforms, frontend architecture or engineering leadership.</h2>
+        <h2>Let's talk about AI-native engineering, platforms or engineering leadership.</h2>
         <div className="hero__actions contact__actions">
           <a className="btn btn--primary" href={`mailto:${profile.email}`}><Icon name="mail" /> {profile.email}</a>
           <a className="btn" href={profile.links.linkedin} target="_blank" rel="noreferrer"><Icon name="linkedin" /> LinkedIn</a>
@@ -240,7 +233,6 @@ export default function App() {
       <Header />
       <main>
         <Hero />
-        <Impact />
         <Projects />
         <Experience />
         <Approach />

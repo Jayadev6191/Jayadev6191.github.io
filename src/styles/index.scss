@@ -128,17 +128,6 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-
   color: var(--accent); margin-bottom: 14px;
 }
 
-/* Impact */
-.stats {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
-  background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
-}
-.stat {
-  background: var(--bg-2); padding: 32px 28px;
-  &__value { font-size: clamp(26px, 2.8vw, 34px); font-weight: 700; letter-spacing: -0.03em; color: #fff; }
-  &__label { margin-top: 8px; font-size: 14px; color: var(--muted); }
-}
-
 /* Case studies */
 .cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .case {
@@ -221,7 +210,6 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-
 /* Responsive */
 @media (max-width: 960px) {
   .cases, .principles { grid-template-columns: 1fr 1fr; }
-  .stats { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 720px) {
   body { font-size: 16px; }
