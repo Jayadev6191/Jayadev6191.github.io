@@ -77,6 +77,12 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-
     background: radial-gradient(closest-side, rgba(124, 156, 255, .22), transparent);
     pointer-events: none;
   }
+  &__inner { display: grid; grid-template-columns: 1fr 340px; gap: 64px; align-items: center; position: relative; }
+  &__photo {
+    width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%;
+    border-radius: 24px; border: 1px solid var(--line);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .45), 0 0 0 8px rgba(124, 156, 255, .08);
+  }
   &__role {
     display: inline-flex; align-items: center; gap: 10px;
     font-family: var(--mono); font-size: 13px; color: var(--muted);
@@ -221,6 +227,8 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-
   body { font-size: 16px; }
   .nav { display: none; }
   .hero { padding: 72px 0 72px; }
+  .hero__inner { grid-template-columns: 1fr; gap: 40px; }
+  .hero__photo { order: -1; width: 160px; border-radius: 20px; }
   .hero__summary { font-size: 17px; }
   .section { padding: 72px 0; }
   .cases, .principles, .expertise, .creds { grid-template-columns: 1fr; }

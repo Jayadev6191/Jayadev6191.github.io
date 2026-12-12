@@ -56,7 +56,8 @@ function Header() {
 function Hero() {
   return (
     <section id="top" className="hero">
-      <div className="container">
+      <div className="container hero__inner">
+        <div className="hero__text">
         <p className="hero__role">
           <span className="dot" /> {profile.title} · {profile.company}
         </p>
@@ -71,6 +72,14 @@ function Hero() {
             <a href={profile.links.youtube} target="_blank" rel="noreferrer" aria-label="YouTube"><Icon name="youtube" /></a>
           </div>
         </div>
+        </div>
+        <img
+          className="hero__photo"
+          src="/headshot.jpg"
+          alt={`Portrait of ${profile.name}`}
+          width="800"
+          height="1067"
+        />
       </div>
     </section>
   );
