@@ -2,6 +2,8 @@
 
 Portfolio site built with React 19 and Vite.
 
+**Live site:** https://jayadev6191.github.io
+
 ## Develop
 
 ```sh
